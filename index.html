@@ -153,7 +153,7 @@ footer p{color:var(--ivory);opacity:.85;margin:0}
           <h3 class="script">Reception</h3>
           <p class="when">26 Dec 2026</p>
           <p>Bride and groom’s residence</p>
-          <a class="btn" href="https://www.google.com/maps?q=11.880905,75.450523" target="_blank" rel="noopener">Maps</a>
+          <a class="btn" href="https://www.google.com/maps?q=11.934991,75.571909" target="_blank" rel="noopener">Maps</a>
         </div>
       </div>
     </div>
@@ -335,6 +335,18 @@ footer p{color:var(--ivory);opacity:.85;margin:0}
   }
 
 
+})();
+</script>
+<audio id="bgm" src="music.mp3" loop preload="auto"></audio>
+<button id="mbtn" aria-label="Toggle music" style="position:fixed;right:14px;bottom:14px;z-index:99;width:44px;height:44px;border-radius:50%;border:1px solid #b3954f;background:#6b0f24;color:#f6f2e7;font-size:20px;cursor:pointer">&#9835;</button>
+<script>
+(function(){
+  var a=document.getElementById('bgm'),b=document.getElementById('mbtn'),on=false;
+  function set(v){on=v;b.style.opacity=v?1:.6;b.textContent=v?'\u266B':'\u266A'}
+  function play(){a.play().then(function(){set(true)}).catch(function(){})}
+  b.onclick=function(e){e.stopPropagation();if(on){a.pause();set(false)}else play()};
+  set(false);
+  document.addEventListener('click',function f(e){if(e.target!==b){play();document.removeEventListener('click',f)}});
 })();
 </script>
 </body>
